@@ -1,23 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import 'providers/auth_provider.dart';
 import 'providers/theme_provider.dart';
 import 'router.dart';
+import 'services/api_client.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Read saved theme before first frame so there is no light/dark flash.
   final isDark = await ThemeProvider.loadSavedDark();
+  final api = ApiClient();
+  final auth = AuthProvider(api);
+  await auth.init();
+
+  final router = buildRouter(auth);
+
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => ThemeProvider(isDark),
-      child: const FitQuestApp(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: ThemeProvider(isDark)),
+        ChangeNotifierProvider.value(value: auth),
+      ],
+      child: FitQuestApp(router: router),
     ),
   );
 }
 
 class FitQuestApp extends StatelessWidget {
-  const FitQuestApp({super.key});
+  final GoRouter router;
+  const FitQuestApp({super.key, required this.router});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +49,7 @@ class FitQuestApp extends StatelessWidget {
         useMaterial3: true,
       ),
       themeMode: themeMode,
-      routerConfig: appRouter,
+      routerConfig: router,
     );
   }
 }
