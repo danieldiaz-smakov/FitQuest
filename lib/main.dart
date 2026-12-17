@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/auth_provider.dart';
+import 'providers/exercises_provider.dart';
 import 'providers/home_provider.dart';
 import 'providers/theme_provider.dart';
 import 'providers/workout_provider.dart';
@@ -27,6 +28,7 @@ void main() async {
         ChangeNotifierProvider.value(value: auth),
         ChangeNotifierProvider(create: (_) => HomeProvider(api)),
         ChangeNotifierProvider(create: (_) => WorkoutProvider(api)),
+        ChangeNotifierProvider(create: (_) => ExercisesProvider(api)),
       ],
       child: FitQuestApp(router: router),
     ),
