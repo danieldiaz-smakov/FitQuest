@@ -30,6 +30,8 @@ class ApiClient {
   Future<dynamic> put(String path, Map<String, dynamic> body) =>
       _send('PUT', path, body: body);
 
+  Future<dynamic> delete(String path) => _send('DELETE', path);
+
   Future<dynamic> _send(
     String method,
     String path, {
@@ -56,6 +58,8 @@ class ApiClient {
           res = await http
               .put(uri, headers: headers, body: jsonEncode(body))
               .timeout(_timeout);
+        case 'DELETE':
+          res = await http.delete(uri, headers: headers).timeout(_timeout);
         default:
           throw ApiException('Unsupported HTTP method: $method');
       }

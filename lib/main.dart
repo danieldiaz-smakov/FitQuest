@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/auth_provider.dart';
+import 'providers/home_provider.dart';
 import 'providers/theme_provider.dart';
+import 'providers/workout_provider.dart';
 import 'router.dart';
 import 'services/api_client.dart';
 
@@ -20,8 +22,11 @@ void main() async {
   runApp(
     MultiProvider(
       providers: [
+        Provider<ApiClient>.value(value: api),
         ChangeNotifierProvider.value(value: ThemeProvider(isDark)),
         ChangeNotifierProvider.value(value: auth),
+        ChangeNotifierProvider(create: (_) => HomeProvider(api)),
+        ChangeNotifierProvider(create: (_) => WorkoutProvider(api)),
       ],
       child: FitQuestApp(router: router),
     ),
