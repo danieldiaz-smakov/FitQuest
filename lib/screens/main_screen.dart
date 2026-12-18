@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/exercises_provider.dart';
 import 'home_screen.dart';
 import 'history_screen.dart';
 import 'exercises_screen.dart';
@@ -23,18 +25,27 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final favCount = context.watch<ExercisesProvider>().favoriteCount;
     return Scaffold(
       body: _screens[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         currentIndex: _currentIndex,
         onTap: (index) => setState(() => _currentIndex = index),
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
+        items: [
+          const BottomNavigationBarItem(
+              icon: Icon(Icons.home), label: 'Home'),
+          const BottomNavigationBarItem(
+              icon: Icon(Icons.history), label: 'History'),
           BottomNavigationBarItem(
-              icon: Icon(Icons.fitness_center), label: 'Exercises'),
-          BottomNavigationBarItem(
+            icon: Badge(
+              isLabelVisible: favCount > 0,
+              label: Text('$favCount'),
+              child: const Icon(Icons.fitness_center),
+            ),
+            label: 'Exercises',
+          ),
+          const BottomNavigationBarItem(
               icon: Icon(Icons.settings), label: 'Settings'),
         ],
       ),
