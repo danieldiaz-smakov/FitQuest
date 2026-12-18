@@ -5,6 +5,7 @@ import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/profile_form_screen.dart';
 import 'screens/workout_screen.dart';
+import 'screens/exercise_detail_screen.dart';
 
 GoRouter buildRouter(AuthProvider auth) => GoRouter(
       refreshListenable: auth,
@@ -32,5 +33,10 @@ GoRouter buildRouter(AuthProvider auth) => GoRouter(
         GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
         GoRoute(path: '/profile', builder: (_, _) => const ProfileFormScreen()),
         GoRoute(path: '/workout', builder: (_, _) => const WorkoutScreen()),
+        GoRoute(
+          path: '/exercises/:id',
+          builder: (_, state) =>
+              ExerciseDetailScreen(exerciseId: state.pathParameters['id']!),
+        ),
       ],
     );
